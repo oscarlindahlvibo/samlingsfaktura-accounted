@@ -4,7 +4,7 @@
 
 ![Demo: från översikt till färdigt dokument](docs/demo.gif)
 
-[Se videon i full kvalitet (mp4)](docs/demo.mp4) · [Exempel-PDF](docs/example-reminder.pdf)
+[Presentationsvideo (mp4, 53 s)](docs/presentation.mp4) · [Demo i full kvalitet (mp4)](docs/demo.mp4) · [Exempel-PDF](docs/example-reminder.pdf)
 
 ## Dokumentet
 
