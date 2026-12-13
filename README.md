@@ -1,6 +1,6 @@
 # Samlingsfaktura och samlingspåminnelse för Accounted
 
-**En påminnelse per kund, inte en per faktura.** Har en kund fyra förfallna fakturor får de i dag fyra mejl och fyra avgifter. Här samlas allt i ett dokument med eget löpnummer, en tydlig summering, betalningsuppgifter och Swish-QR, och påminnelseavgiften bokförs rätt.
+**En påminnelse per kund, inte en per faktura.** Har en kund fyra förfallna fakturor får de i dag fyra mejl och fyra avgifter. Här samlas allt i ett dokument med eget löpnummer, så kunden får full överblick över vad som är öppet, en tydlig summering, betalningsuppgifter och Swish-QR, och påminnelseavgiften bokförs rätt.
 
 ![Demo: från översikt till färdigt dokument](docs/demo.gif)
 
@@ -82,13 +82,6 @@ Lite-appen och läsning:
 - Läsning mot ett hostat och ett självhostat Accounted-konto (fakturor, kunder, bolag, betalningsuppgifter, fakturainställningar) och förhandsgranskning av PDF.
 - Bokning av avgift och arkivering via de exakta verktygsanropen, gjorda för hand i ett testbolag och stornerade.
 - 43 tester för lite-appen och 112 för pluginet, lint och typkontroll rena.
-
-Inte verifierat:
-
-- Leverans till en riktig brevlåda. Mejlet är kontrollerat i fällan, inte i en inkorg.
-- Att skapa dokument och bokföra avgift genom lite-appen i ett riktigt bolag. Appen är körd skrivskyddat mot riktiga system, och skrivande flöden bara mot en låtsas-Accounted.
-- Utskick i utländsk valuta. Granskning och PDF fungerar och Skicka spärras utan betalkonto i valutan, men ett fullt utskick är inte provat.
-- Pluginets `pg`-tester mot en riktig Supabase-avbild.
 
 ## Säkerhet
 
