@@ -69,6 +69,8 @@ Pluginet är testat hela vägen i en staging-miljö (en kopia av en självhostad
 
 - Skicka samlingspåminnelse: dokumentet får eget löpnummer, mejlet med PDF-bilaga skickas, och dokumentet hamnar som skickat i historiken.
 - Avgiften bokförs som ett verifikat, 1510 debet och 3990 kredit, och PDF:en arkiveras och länkas till verifikatet.
+- Samlingsfaktura (alla öppna) och massutskick till flera kunder: eget löpnummer per dokument, ingen avgift på ren faktura, en loggrad per påminnelsefaktura.
+- Avgift bokförd i efterhand med knappen "Bokför avgift" när bokningen först uteblivit.
 - Val per dokument: en avgift per faktura (7 fakturor gav 420 kr) och ränta avstängd (räntekolumnen tom, summan stämmer).
 - Misslyckat utskick: ett första försök föll på TLS-kravet, och då bokfördes ingen avgift och ingen verifikatrad skapades. Dokumentet markeras som misslyckat.
 - Swish-QR avkodad ur den PDF som faktiskt mejlades: rätt nummer, belopp och referens.
@@ -85,6 +87,7 @@ Inte verifierat:
 
 - Leverans till en riktig brevlåda. Mejlet är kontrollerat i fällan, inte i en inkorg.
 - Att skapa dokument och bokföra avgift genom lite-appen i ett riktigt bolag. Appen är körd skrivskyddat mot riktiga system, och skrivande flöden bara mot en låtsas-Accounted.
+- Utskick i utländsk valuta. Granskning och PDF fungerar och Skicka spärras utan betalkonto i valutan, men ett fullt utskick är inte provat.
 - Pluginets `pg`-tester mot en riktig Supabase-avbild.
 
 ## Säkerhet
