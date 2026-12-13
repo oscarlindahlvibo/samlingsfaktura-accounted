@@ -65,18 +65,26 @@ Pluginet: se [plugin/README.md](plugin/README.md).
 
 ## Vad som är verifierat, och vad som inte är det
 
-Verifierat:
+Pluginet är testat hela vägen i en staging-miljö (en kopia av en självhostad Accounted-databas), inloggad som en vanlig användare, med mejlet fångat av en lokal SMTP-fälla så att inget nådde en kund:
 
-- Läsning från ett riktigt hostat Accounted-konto och ett självhostat (fakturor, kunder, bolag, betalningsuppgifter, fakturainställningar), samt förhandsgranskning av PDF.
-- Swish-QR avkodad ur PDF:en: rätt nummer, belopp och referens. QR-koden ligger på sista sidan även för långa dokument.
+- Skicka samlingspåminnelse: dokumentet får eget löpnummer, mejlet med PDF-bilaga skickas, och dokumentet hamnar som skickat i historiken.
+- Avgiften bokförs som ett verifikat, 1510 debet och 3990 kredit, och PDF:en arkiveras och länkas till verifikatet.
+- Val per dokument: en avgift per faktura (7 fakturor gav 420 kr) och ränta avstängd (räntekolumnen tom, summan stämmer).
+- Misslyckat utskick: ett första försök föll på TLS-kravet, och då bokfördes ingen avgift och ingen verifikatrad skapades. Dokumentet markeras som misslyckat.
+- Swish-QR avkodad ur den PDF som faktiskt mejlades: rätt nummer, belopp och referens.
+- Testet hittade ett fel: samlingspåminnelsen registrerades inte i kärnans påminnelselogg, eftersom det saknades behörighet. Det är rättat (skrivs nu med servicerollen) och kontrollerat: sju fakturor fick var sin loggrad.
+
+Lite-appen och läsning:
+
+- Läsning mot ett hostat och ett självhostat Accounted-konto (fakturor, kunder, bolag, betalningsuppgifter, fakturainställningar) och förhandsgranskning av PDF.
 - Bokning av avgift och arkivering via de exakta verktygsanropen, gjorda för hand i ett testbolag och stornerade.
-- Pluginet installerat på en självhostad instans (staging och produktion), migrationerna körda, 110 enhetstester gröna, lint och typkontroll rena.
+- 43 tester för lite-appen och 112 för pluginet, lint och typkontroll rena.
 
 Inte verifierat:
 
-- Att skapa ett dokument och bokföra avgiften genom appen eller pluginet i ett riktigt bolag. Inget riktigt bokfördes under utvecklingen.
-- Mejlutskick från pluginet till en riktig kund.
 - Att skanna Swish-QR med Swish-appen (avkodad och kontrollerad i kod).
+- Leverans till en riktig brevlåda. Mejlet är kontrollerat i fällan, inte i en inkorg.
+- Att skapa dokument och bokföra avgift genom lite-appen i ett riktigt bolag. Appen är körd skrivskyddat mot riktiga system, och skrivande flöden bara mot en låtsas-Accounted.
 - Pluginets `pg`-tester mot en riktig Supabase-avbild.
 
 ## Säkerhet

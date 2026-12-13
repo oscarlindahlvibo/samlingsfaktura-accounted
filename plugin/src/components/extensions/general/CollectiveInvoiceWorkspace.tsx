@@ -651,18 +651,22 @@ function ReviewDialog({
 
               {kind === 'reminder' && (
                 <div className="space-y-3 text-[13px]">
-                  <div className="flex items-center justify-between gap-4">
+                  {/* Stacked on phones so the three options keep one line each; side by side from sm. */}
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <span className={preview.override.feeExempt ? 'text-muted-foreground' : undefined}>{t('doc_fee_mode')}</span>
-                    <SettingsSeg<FeeMode>
-                      aria-label={t('doc_fee_mode')}
-                      value={preview.statement.fee_mode}
-                      onChange={(v) => !preview.override.feeExempt && setFeeMode(v)}
-                      options={[
-                        { value: 'per_document', label: t('fee_mode_document') },
-                        { value: 'per_invoice', label: t('fee_mode_invoice') },
-                        { value: 'none', label: t('fee_mode_none') },
-                      ]}
-                    />
+                    <div className="[&>div]:flex [&>div]:w-full sm:[&>div]:inline-flex sm:[&>div]:w-auto [&_button]:flex-1 [&_button]:whitespace-nowrap sm:[&_button]:flex-none">
+                      <SettingsSeg<FeeMode>
+                        aria-label={t('doc_fee_mode')}
+                        value={preview.statement.fee_mode}
+                        disabled={preview.override.feeExempt}
+                        onChange={setFeeMode}
+                        options={[
+                          { value: 'per_document', label: t('fee_mode_document') },
+                          { value: 'per_invoice', label: t('fee_mode_invoice') },
+                          { value: 'none', label: t('fee_mode_none') },
+                        ]}
+                      />
+                    </div>
                   </div>
                   <label className="flex items-center justify-between gap-4">
                     <span>{t('doc_interest')}</span>

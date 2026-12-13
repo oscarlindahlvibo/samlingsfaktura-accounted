@@ -15,6 +15,6 @@ Then:
 1. Add `collective-invoice` to `extensions.config.json` and run `npm run setup:extensions`.
 2. Register the page route `/e/general/collective-invoice` and the nav row (under Sales, after Autogiro), gated on the extension being enabled.
 3. Apply the two migrations, take a database backup first.
-4. `npx vitest run extensions/general/collective-invoice` (110 unit tests).
+4. `npx vitest run extensions/general/collective-invoice` (112 unit tests).
 
 The extension never imports from core internals beyond public helpers (`@/lib/invoices/pdf/*`, `@/lib/payments/swish`, the bookkeeping engine), and core runs without it.

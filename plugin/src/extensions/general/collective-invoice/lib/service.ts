@@ -9,6 +9,7 @@ import {
   resolveInvoicePaymentAccount,
 } from '@/lib/cash-accounts/invoice-payment-accounts'
 import { roundOre } from '@/lib/money'
+import { createServiceClient } from '@/lib/supabase/server'
 import { invoicePrintsSwish } from '@/lib/invoices/payment-rows'
 import { buildSwishQrPayload } from '@/lib/payments/swish'
 import { ISO_DATE_RE } from '@/lib/invariants'
@@ -621,9 +622,14 @@ async function recordCoreReminders(ctx: Ctx, customer: Customer, statement: Stat
   const overdue = statement.lines.filter((l) => l.days_overdue > 0)
   if (overdue.length === 0) return
 
-  const { data: existing } = await ctx.supabase
+  // invoice_reminders is written by the service role only (members have no INSERT
+  // grant, migration 20261027150000), so a member's client is refused. Every
+  // statement below is scoped to the active company.
+  const db = createServiceClient()
+  const { data: existing } = await db
     .from('invoice_reminders')
     .select('invoice_id, reminder_level')
+    .eq('company_id', ctx.companyId)
     .in('invoice_id', overdue.map((l) => l.invoice_id))
   const levels = new Map<string, number[]>()
   for (const r of (existing ?? []) as Array<{ invoice_id: string; reminder_level: number }>) {
@@ -646,11 +652,14 @@ async function recordCoreReminders(ctx: Ctx, customer: Customer, statement: Stat
         interest_days: l.days_overdue,
         reminder_fee: 0,
         fee_journal_entry_id: null,
+        status: 'sent',
+        sent_at: new Date().toISOString(),
+        mode: 'manual',
       },
     ]
   })
   if (rows.length === 0) return
-  const { error } = await ctx.supabase.from('invoice_reminders').insert(rows)
+  const { error } = await db.from('invoice_reminders').insert(rows)
   if (error) throw new Error(error.message)
 }
 

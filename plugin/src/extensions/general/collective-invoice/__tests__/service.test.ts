@@ -5,6 +5,8 @@ import { createQueuedMockSupabase } from '@/tests/helpers'
 const sendEmail = vi.fn()
 const createFeeEntry = vi.fn()
 
+const svc = vi.hoisted(() => ({ current: null as unknown }))
+vi.mock('@/lib/supabase/server', () => ({ createServiceClient: () => svc.current }))
 vi.mock('@/lib/email/service', () => ({ getEmailService: async () => ({ sendEmail }) }))
 vi.mock('@/lib/email/brand-sender', () => ({
   getSenderForCompany: vi.fn().mockResolvedValue({ fromAddress: null, fromName: null, replyTo: null, brand: null }),
@@ -76,6 +78,7 @@ const invoice = (id: string, dueInDays: number, over: Record<string, unknown> = 
 
 function makeCtx() {
   const mock = createQueuedMockSupabase()
+  svc.current = mock.supabase
   const ctx = {
     supabase: mock.supabase as never,
     companyId: 'co-1',
@@ -248,7 +251,8 @@ describe('sendDocument', () => {
 
     const [rows] = mock.findCall('invoice_reminders', 'insert') as [Array<Record<string, unknown>>]
     expect(rows).toHaveLength(1) // only the overdue invoice
-    expect(rows[0]).toMatchObject({ invoice_id: '1', reminder_level: 1, reminder_fee: 0, company_id: 'co-1' })
+    expect(rows[0]).toMatchObject({ invoice_id: '1', reminder_level: 1, reminder_fee: 0, company_id: 'co-1', status: 'sent', mode: 'manual' })
+    expect(typeof rows[0].sent_at).toBe('string') // the table's sent_shape check needs it
 
     const rpcArgs = mock.findCall('rpc:create_collective_invoice', 'select')
     void rpcArgs
