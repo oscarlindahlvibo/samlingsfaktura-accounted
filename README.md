@@ -1,6 +1,30 @@
 # Samlingsfaktura och samlingspåminnelse för Accounted
 
-Samla en kunds alla öppna fakturor i **ett** dokument i stället för en påminnelse per faktura. Kunden får en tydlig sammanställning med eget löpnummer, betalningsuppgifter och Swish-QR, och påminnelseavgiften bokförs rätt.
+**En påminnelse per kund, inte en per faktura.** Har en kund fyra förfallna fakturor får de i dag fyra mejl och fyra avgifter. Här samlas allt i ett dokument med eget löpnummer, en tydlig summering, betalningsuppgifter och Swish-QR, och påminnelseavgiften bokförs rätt.
+
+![Demo: från översikt till färdigt dokument](docs/demo.gif)
+
+[Se videon i full kvalitet (mp4)](docs/demo.mp4) · [Exempel-PDF](docs/example-reminder.pdf)
+
+## Dokumentet
+
+Följer Accounteds egen fakturamall: logotyp eller bolagsnamn, datum, avsändare och mottagare i tre kolumner, tabell med dagar förfallen och ränta per faktura, summering, och en grå betalningsruta längst ned med Bankgiro, Swish, IBAN, BIC, meddelande och Swish-QR. Färger, sidhuvud och sidfot hämtas från bolagets fakturainställningar. Är dokumentet långt hamnar betalningsrutan på sista sidan, med löpande sidhuvud på sidorna före.
+
+<img src="docs/invoice.png" alt="Samlingspåminnelse som PDF" width="560">
+
+## Granska innan något skapas
+
+Välj kund, se exakt vad som ingår, och bestäm **för just det här dokumentet**: en avgift per dokument, en per förfallen faktura eller ingen, och vilken ränta som ska debiteras. Summan uppdateras direkt och är den som hamnar i PDF:en.
+
+| Översikt per kund | Granska och välj |
+| --- | --- |
+| ![Översikt](docs/overview.png) | ![Granska](docs/review.png) |
+
+| Avgift och ränta per dokument | Historik |
+| --- | --- |
+| ![Avgift och ränta](docs/fee-and-interest.png) | ![Historik](docs/history.png) |
+
+## Två former
 
 Bidraget finns i två former, eftersom hostade Accounted inte kan installera tillägg:
 
