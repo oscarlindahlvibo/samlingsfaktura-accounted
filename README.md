@@ -72,6 +72,7 @@ Pluginet är testat hela vägen i en staging-miljö (en kopia av en självhostad
 - Val per dokument: en avgift per faktura (7 fakturor gav 420 kr) och ränta avstängd (räntekolumnen tom, summan stämmer).
 - Misslyckat utskick: ett första försök föll på TLS-kravet, och då bokfördes ingen avgift och ingen verifikatrad skapades. Dokumentet markeras som misslyckat.
 - Swish-QR avkodad ur den PDF som faktiskt mejlades: rätt nummer, belopp och referens.
+- Swish-QR skannad med Swish-appen: appen öppnar betalningen med rätt mottagare, belopp och referens (testad med en kod på 1 kr, byggd som i dokumenten, och avbruten före betalning).
 - Testet hittade ett fel: samlingspåminnelsen registrerades inte i kärnans påminnelselogg, eftersom det saknades behörighet. Det är rättat (skrivs nu med servicerollen) och kontrollerat: sju fakturor fick var sin loggrad.
 
 Lite-appen och läsning:
@@ -82,7 +83,6 @@ Lite-appen och läsning:
 
 Inte verifierat:
 
-- Att skanna Swish-QR med Swish-appen (avkodad och kontrollerad i kod).
 - Leverans till en riktig brevlåda. Mejlet är kontrollerat i fällan, inte i en inkorg.
 - Att skapa dokument och bokföra avgift genom lite-appen i ett riktigt bolag. Appen är körd skrivskyddat mot riktiga system, och skrivande flöden bara mot en låtsas-Accounted.
 - Pluginets `pg`-tester mot en riktig Supabase-avbild.
